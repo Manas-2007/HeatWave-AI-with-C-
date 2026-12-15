@@ -6,7 +6,7 @@ HeatWaveAI is an end-to-end machine learning project that combines climate data 
 
 ## 📲 Download Android App
 
-**[⬇️ Download HeatWaveAI APK](PASTE_YOUR_PUBLIC_GOOGLE_DRIVE_APK_LINK_HERE)**
+[⬇️ Download HeatWaveAI APK](https://drive.google.com/file/d/1NCLP8rcMNZVzDacYin2Ynnut67NKgPNn/view?usp=sharing)
 
 Download the APK, enable installation from your browser when prompted, and install it on your Android device.
 
