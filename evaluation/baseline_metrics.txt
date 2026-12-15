@@ -1,0 +1,15 @@
+HEATWAVE AI - FINAL TEST METRICS
+{
+  "model": "Random Forest",
+  "MAE_C": 0.15650339376500508,
+  "RMSE_C": 0.34168981308919305,
+  "R2": 0.969530168941219
+}
+classification_threshold=0.4000
+classification_accuracy=0.9818
+classification_precision=0.8205
+classification_recall=0.7111
+classification_f1=0.7619
+classification_average_precision=0.9081
+
+NOTE: accuracy alone is not sufficient for imbalanced heatwave labels.

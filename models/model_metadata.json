@@ -1,0 +1,29 @@
+{
+  "target_note": "Provisional dataset-relative daily high-heat proxy; not an official meteorological heatwave label.",
+  "train_end_year": 2019,
+  "validation_years": [
+    2020,
+    2022
+  ],
+  "test_start_year": 2023,
+  "climatology_half_window_days": 7,
+  "heatwave_percentile": 0.9,
+  "minimum_anomaly_c": 1.0,
+  "features": [
+    "DOY_SIN",
+    "DOY_COS",
+    "T2M",
+    "T2M_MAX",
+    "T2M_MIN",
+    "RH2M",
+    "PRECTOTCORR",
+    "WS2M"
+  ],
+  "classification_threshold": 0.3999999999999999,
+  "regression_test_metrics": {
+    "model": "Random Forest",
+    "MAE_C": 0.15650339376500508,
+    "RMSE_C": 0.34168981308919305,
+    "R2": 0.969530168941219
+  }
+}

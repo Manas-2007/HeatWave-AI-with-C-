@@ -1,0 +1,72 @@
+HEATWAVE AI - ONE-DAY-AHEAD MODEL TRAINING REPORT
+========================================================================
+Engineered rows: 11,316
+Training rows: 9,124 (target years <= 2019)
+Validation rows: 1,827 (target years 2020-2024)
+Final test rows: 365 (target year 2025)
+Training heatwave proxy positives: 887
+Validation heatwave proxy positives: 67
+Test heatwave proxy positives: 18
+
+REGRESSION VALIDATION COMPARISON (sorted by MAE)
+feature_mode             model    MAE_C   RMSE_C       R2  fit_seconds
+    seasonal Linear Regression 0.702728 0.940558 0.745725        0.043
+    seasonal           XGBoost 0.725600 0.956343 0.737119        0.282
+    seasonal     Random Forest 0.746299 0.993256 0.716434        0.926
+non_seasonal           XGBoost 1.022256 1.359708 0.468597        0.152
+non_seasonal     Random Forest 1.031245 1.382230 0.450847        0.890
+non_seasonal Linear Regression 1.116084 1.482745 0.368075        0.004
+
+CLASSIFICATION VALIDATION COMPARISON (sorted by F1, then PR-AUC)
+feature_mode               model  threshold  accuracy  precision   recall       f1 confusion_matrix_tn_fp_fn_tp  roc_auc  pr_auc_average_precision  fit_seconds
+    seasonal             XGBoost       0.75  0.972085   0.642857 0.537313 0.585366       [[1740, 20], [31, 36]] 0.960600                  0.612488        0.155
+    seasonal Logistic Regression       0.86  0.967707   0.564516 0.522388 0.542636       [[1733, 27], [32, 35]] 0.928155                  0.508092        0.029
+    seasonal       Random Forest       0.29  0.955665   0.432692 0.671642 0.526316       [[1701, 59], [22, 45]] 0.953816                  0.565049        0.771
+non_seasonal Logistic Regression       0.90  0.968801   0.666667 0.298507 0.412371       [[1750, 10], [47, 20]] 0.842249                  0.372363        0.021
+non_seasonal       Random Forest       0.59  0.961686   0.461538 0.268657 0.339623       [[1739, 21], [49, 18]] 0.888747                  0.332855        0.821
+non_seasonal             XGBoost       0.79  0.945813   0.294872 0.343284 0.317241       [[1705, 55], [44, 23]] 0.885719                  0.303073        0.152
+
+FINAL SELECTED MODELS - UNTOUCHED 2025 TEST
+{
+  "regression_model": "Linear Regression",
+  "regression_feature_mode": "seasonal",
+  "regression_test_metrics": {
+    "MAE_C": 0.7008763557850778,
+    "RMSE_C": 0.9309647467761811,
+    "R2": 0.8087513670377482
+  },
+  "classification_model": "XGBoost",
+  "classification_feature_mode": "seasonal",
+  "classification_test_metrics": {
+    "threshold": 0.7499999999999997,
+    "accuracy": 0.9561643835616438,
+    "precision": 0.5833333333333334,
+    "recall": 0.3888888888888889,
+    "f1": 0.4666666666666667,
+    "confusion_matrix_tn_fp_fn_tp": [
+      [
+        342,
+        5
+      ],
+      [
+        11,
+        7
+      ]
+    ],
+    "roc_auc": 0.9313160422670509,
+    "pr_auc_average_precision": 0.510207322685456
+  },
+  "classification_threshold": 0.7499999999999997,
+  "model_paths": [
+    "C:\\Users\\MANAS PATIDAR\\Desktop\\SIP2 Project\\ML_Development\\models\\forecast_anomaly_best.joblib",
+    "C:\\Users\\MANAS PATIDAR\\Desktop\\SIP2 Project\\ML_Development\\models\\forecast_heatwave_best.joblib",
+    "C:\\Users\\MANAS PATIDAR\\Desktop\\SIP2 Project\\ML_Development\\models\\forecast_model_metadata.json"
+  ],
+  "importance_path": "C:\\Users\\MANAS PATIDAR\\Desktop\\SIP2 Project\\ML_Development\\evaluation\\04_selected_model_feature_importance.csv"
+}
+
+IMPORTANT INTERPRETATION
+Model choice was made using validation years only. The selected models were
+refitted on training + validation data and evaluated on 2025 exactly once.
+The heatwave target is a provisional dataset-relative daily high-heat proxy,
+not an official meteorological heatwave event label.

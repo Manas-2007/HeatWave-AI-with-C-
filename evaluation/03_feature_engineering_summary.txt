@@ -1,0 +1,44 @@
+HEATWAVE AI - FEATURE ENGINEERING SUMMARY
+==========================================================
+Source rows: 11,323
+Engineered rows: 11,316
+Issue dates: 1995-01-07 to 2025-12-30
+Target dates: 1995-01-08 to 2025-12-31
+
+FORECAST DESIGN
+Each row uses observations available through DATE to predict DATE + 1 day.
+T2M_lag1 = T2M on DATE; T2M_lag7 = T2M six days before DATE.
+
+30-YEAR DAILY CLIMATOLOGY
+Reference years: 1995-2024 (30 years)
+Smoothing window: +/- 7 calendar days
+
+MODEL INPUT FEATURES
+T2M_MAX
+T2M_MIN
+T2M_RANGE
+RH2M
+PRECTOTCORR
+WS2M
+T2M_lag1
+T2M_lag2
+T2M_lag3
+T2M_lag4
+T2M_lag5
+T2M_lag6
+T2M_lag7
+T2M_climatology_mean
+day_of_year
+
+TARGETS
+temp_anomaly = next-day T2M - next-day T2M_climatology_mean
+heatwave_alert = 1 when next-day T2M_MAX >= daily q90 AND anomaly >= +1.0 C
+
+HEATWAVE LABEL COUNTS (PROVISIONAL PROXY)
+Positive (1): 972 (8.59%)
+Negative (0): 10,344 (91.41%)
+
+IMPORTANT LIMITATION
+The CSV does not provide verified location/source metadata or official heatwave labels.
+heatwave_alert is a dataset-relative daily high-heat proxy, not an official heatwave event.
+Future target measurements are retained for audit only and are NOT in FEATURE_COLUMNS.

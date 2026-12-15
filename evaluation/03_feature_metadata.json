@@ -1,0 +1,36 @@
+{
+  "task": "one_day_ahead_forecasting",
+  "forecast_definition": "Features use observations through DATE; targets describe target_date = DATE + 1 day.",
+  "feature_columns": [
+    "T2M_MAX",
+    "T2M_MIN",
+    "T2M_RANGE",
+    "RH2M",
+    "PRECTOTCORR",
+    "WS2M",
+    "T2M_lag1",
+    "T2M_lag2",
+    "T2M_lag3",
+    "T2M_lag4",
+    "T2M_lag5",
+    "T2M_lag6",
+    "T2M_lag7",
+    "T2M_climatology_mean",
+    "day_of_year"
+  ],
+  "target_columns": [
+    "temp_anomaly",
+    "heatwave_alert"
+  ],
+  "climatology_period": [
+    1995,
+    2024
+  ],
+  "climatology_window_days_each_side": 7,
+  "heatwave_alert_definition": "Provisional daily high-heat proxy: next-day T2M_MAX >= the 30-year daily T2M_MAX 90th percentile AND next-day temp_anomaly >= +1.0 C. Not an official location-specific heatwave event label.",
+  "heatwave_max_percentile": 0.9,
+  "minimum_anomaly_c": 1.0,
+  "lag_definition": "T2M_lag1 is the most recent observed T2M on DATE; T2M_lag7 is T2M six days before DATE.",
+  "rows_before_lag_and_target_drop": 11323,
+  "rows_after_engineering": 11316
+}
